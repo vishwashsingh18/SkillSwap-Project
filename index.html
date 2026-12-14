@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillSwap — Peer Skill Exchange Platform</title>
+    <meta
+      name="description"
+      content="Teach Skills. Learn Together. Grow Without Limits. A peer skill exchange platform where students trade knowledge using time credits."
+    />
+    <meta property="og:title" content="SkillSwap — Peer Skill Exchange Platform" />
+    <meta
+      property="og:description"
+      content="Teach Skills. Learn Together. Grow Without Limits. Exchange skills using time credits."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="app-shell" class="app-shell">
+      <!-- Mobile Navigation Overlay -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Persistent Left Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-brand">
+          <a href="#overview" class="brand-link" data-nav="overview">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#skillswap-grad)" />
+                <path
+                  d="M8 9.5H15.5L13.2 7.2M16 14.5H8.5L10.8 16.8"
+                  stroke="#FFFFFF"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <defs>
+                  <linearGradient id="skillswap-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#7C5CFF" />
+                    <stop offset="1" stop-color="#3B82F6" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="brand-name">SkillSwap</span>
+          </a>
+          <button
+            id="sidebar-close-btn"
+            class="icon-btn mobile-only"
+            type="button"
+            aria-label="Close navigation menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-roll-box">
+          <label class="roll-label" for="roll-number-input">Student Roll Number</label>
+          <form id="roll-number-form" class="roll-input-row">
+            <input
+              id="roll-number-input"
+              type="text"
+              class="roll-input"
+              placeholder="Enter roll number"
+              aria-label="Student Roll Number"
+              maxlength="40"
+              autocomplete="off"
+            />
+            <button id="save-roll-btn" type="submit" class="btn btn-primary btn-sm roll-save-btn">Save</button>
+          </form>
+        </div>
+
+        <div class="sidebar-section">
+          <label class="sidebar-label" for="member-switcher-select">Demo Member</label>
+          <div class="member-switcher-card">
+            <div class="member-switcher-top">
+              <img id="sidebar-member-avatar" class="avatar avatar-md" src="" alt="" />
+              <div class="member-switcher-meta">
+                <div id="sidebar-member-name" class="member-name">Alex Morgan</div>
+                <div id="sidebar-member-role" class="member-role">Computer Science</div>
+              </div>
+              <div class="member-balance-inline">
+                <span id="sidebar-member-credits" class="tabular-nums">10</span>
+                <span class="unit">cr</span>
+              </div>
+            </div>
+            <select id="member-switcher-select" class="select-input member-select" aria-label="Switch demo member">
+              <option value="alex">Alex Morgan</option>
+              <option value="sarah">Sarah Wilson</option>
+              <option value="daniel">Daniel Carter</option>
+              <option value="emily">Emily Johnson</option>
+            </select>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Workspace Modules">
+          <button type="button" class="nav-item is-active" data-nav="overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Overview</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="marketplace">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <span>Marketplace</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="booking">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M8 3v4M16 3v4M3 10h18" stroke-linecap="round" />
+            </svg>
+            <span>Session Booking</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="sessions">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>My Sessions</span>
+            <span id="nav-sessions-count" class="nav-count tabular-nums">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="wallet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="6" width="18" height="13" rx="2" />
+              <path d="M16 12.5h5M3 10h18" stroke-linecap="round" />
+            </svg>
+            <span>Credit Wallet</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="mentor">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z" stroke-linejoin="round" />
+              <path d="M6 10.5v5.5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" stroke-linecap="round" />
+            </svg>
+            <span>Mentor Desk</span>
+            <span id="nav-mentor-count" class="nav-count tabular-nums">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="reset-demo-btn" type="button" class="btn btn-ghost btn-full">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Reset Demo Data</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="workspace-main">
+        <!-- Top Header Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              id="mobile-menu-btn"
+              class="icon-btn mobile-only"
+              type="button"
+              aria-label="Open navigation menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="breadcrumb" aria-label="Breadcrumb">
+              <span class="breadcrumb-root">SkillSwap</span>
+              <span class="breadcrumb-sep" aria-hidden="true">/</span>
+              <span id="topbar-view-title" class="breadcrumb-current">Overview</span>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="topbar-roll" title="Student Roll Number">
+              <span class="topbar-roll-label">Roll No:</span>
+              <span id="topbar-roll-value" class="topbar-roll-value">[ENTER ROLL NUMBER]</span>
+            </div>
+            <button id="topbar-wallet-btn" type="button" class="topbar-wallet-btn" title="Open Credit Wallet">
+              <span class="wallet-label">Balance</span>
+              <strong id="topbar-wallet-balance" class="tabular-nums">10 cr</strong>
+            </button>
+            <button id="topbar-primary-cta" type="button" class="btn btn-primary">
+              Offer a Skill
+            </button>
+          </div>
+        </header>
+
+        <!-- Dynamic View Container -->
+        <main id="main-content" class="main-content" tabindex="-1">
+          <!-- Views are rendered dynamically by script.js -->
+        </main>
+      </div>
+    </div>
+
+    <!-- Reusable Modal / Confirmation Dialog -->
+    <div id="modal-root" class="modal-root" aria-hidden="true">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div
+        id="modal-dialog"
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title">Confirm Action</h2>
+          <button
+            type="button"
+            class="icon-btn"
+            data-modal-close
+            aria-label="Close dialog"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div id="modal-footer" class="modal-footer"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Stack -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
